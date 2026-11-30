@@ -22,5 +22,4 @@ bashio::log.info "MQTT_BROKER_URL: $MQTT_BROKER_URL"
 bashio::log.info "TOPIC_PREFIX: $TOPIC_PREFIX"
 
 # Run the application from /app
-cd /app
-exec npm start
+exec npm --prefix /app start
