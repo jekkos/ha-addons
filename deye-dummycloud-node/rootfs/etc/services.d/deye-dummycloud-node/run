@@ -21,5 +21,6 @@ bashio::log.info "LOG_LEVEL: $LOG_LEVEL"
 bashio::log.info "MQTT_BROKER_URL: $MQTT_BROKER_URL"
 bashio::log.info "TOPIC_PREFIX: $TOPIC_PREFIX"
 
-# Run the application
+# Run the application from /app
+cd /app
 exec npm start
