@@ -1,8 +1,9 @@
 name: Audi A3 PHEV Battery (BLE OBD)
 description: Reads HV battery SOC % and available energy from Audi A3/S3/RS3 PHEV via Bluetooth LE OBD-II (OBD2). No cloud, fully local.
-version: "1.3.1"
+version: "1.3.2"
 slug: a3-odbd2-soc
 url: https://github.com/jekkos/ha-addons
+icon: https://raw.githubusercontent.com/home-assistant/brands/master/custom_integrations/audiconnect/icon.png
 image: jekkos/a3-odbd2-soc
 init: false
 homeassistant: 2024.1.0
@@ -12,7 +13,7 @@ arch:
 startup: services
 privileged:
   - NET_ADMIN
-  - BLUETOOTH
+host_dbus: true
 host_network: true
 options:
   ble_mac: "00:10:CC:4F:36:03"
