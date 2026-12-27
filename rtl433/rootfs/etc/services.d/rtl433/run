@@ -1,0 +1,36 @@
+#!/command/with-contenv bashio
+
+bashio::log.info "Starting RTL-SDR 433 MHz Receiver..."
+
+# Read HA app config
+FREQUENCY=$(bashio::config 'frequency' | grep -v '^#')
+SAMPLE_RATE=$(bashio::config 'sample_rate' | grep -v '^#')
+GAIN=$(bashio::config 'gain' | grep -v '^#')
+PROTOCOLS=$(bashio::config 'protocols' | grep -v '^#')
+MQTT_BROKER=$(bashio::config 'mqtt_broker' | grep -v '^#')
+MQTT_PORT=$(bashio::config 'mqtt_port' | grep -v '^#')
+MQTT_TOPIC=$(bashio::config 'mqtt_topic' | grep -v '^#')
+MQTT_USER=$(bashio::config 'mqtt_user' | grep -v '^#')
+MQTT_PASSWORD=$(bashio::config 'mqtt_password' | grep -v '^#')
+
+bashio::log.info "Frequency: $FREQUENCY"
+bashio::log.info "Sample rate: $SAMPLE_RATE"
+bashio::log.info "Protocols: $PROTOCOLS"
+bashio::log.info "MQTT: $MQTT_BROKER:$MQTT_PORT"
+bashio::log.info "Topic: $MQTT_TOPIC"
+
+# Build MQTT output string
+MQTT_OUTPUT="mqtt://$MQTT_BROKER:$MQTT_PORT/$MQTT_TOPIC"
+if [ -n "$MQTT_USER" ] && [ -n "$MQTT_PASSWORD" ]; then
+    MQTT_OUTPUT="$MQTT_OUTPUT?client_id=rtl433&user=$MQTT_USER&pass=$MQTT_PASSWORD"
+fi
+
+# Run rtl_433
+exec /usr/local/bin/rtl_433 \
+    -f "$FREQUENCY" \
+    -s "$SAMPLE_RATE" \
+    -g "$GAIN" \
+    -R "$PROTOCOLS" \
+    -F "$MQTT_OUTPUT" \
+    -M time:iso:usec:tz \
+    -M protocol
