@@ -1,6 +1,6 @@
 ---
 name: RTL-SDR 433 MHz Receiver
-version: "1.0.0"
+version: "1.0.1"
 slug: rtl433
 description: "Receive and decode 433 MHz RF signals using RTL-SDR, with Nice Flor-s support"
 icon: https://raw.githubusercontent.com/home-assistant/brands/master/core_integrations/mqtt/icon.png
