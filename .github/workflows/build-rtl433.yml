@@ -37,5 +37,6 @@ jobs:
           tags: |
             jekkos/rtl433:latest
             jekkos/rtl433:1.0.0
+            jekkos/rtl433:1.0.1
           cache-from: type=gha
           cache-to: type=gha,mode=max
