@@ -33,4 +33,5 @@ exec /usr/local/bin/rtl_433 \
     -R "$PROTOCOLS" \
     -F "$MQTT_OUTPUT" \
     -M time:iso:usec:tz \
-    -M protocol
+    -M protocol \
+    -v 3
