@@ -1,6 +1,6 @@
 ---
 name: RTL-SDR 433 MHz Receiver
-version: "1.0.3"
+version: "1.0.4"
 slug: rtl433
 description: "Receive and decode 433 MHz RF signals using RTL-SDR, with Nice Flor-s support"
 icon: https://raw.githubusercontent.com/home-assistant/brands/master/core_integrations/mqtt/icon.png
@@ -13,8 +13,6 @@ homeassistant: 2024.1.0
 image: jekkos/rtl433
 host_network: true
 usb: true
-devices:
-  - /dev/bus/usb
 options:
   frequency: "434.0M"
   sample_rate: "1024k"

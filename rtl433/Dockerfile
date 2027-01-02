@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM ghcr.io/home-assistant/base:3.24
+FROM ghcr.io/home-assistant/base:3.24
 
 # Install build dependencies
 RUN apk add --no-cache git cmake make gcc musl-dev librtlsdr-dev openssl-dev

@@ -3,15 +3,23 @@
 bashio::log.info "Starting RTL-SDR 433 MHz Receiver..."
 
 # Read HA app config with defaults
-FREQUENCY=$(bashio::config 'frequency' 2>/dev/null || echo "434.0M")
-SAMPLE_RATE=$(bashio::config 'sample_rate' 2>/dev/null || echo "1024k")
-GAIN=$(bashio::config 'gain' 2>/dev/null || echo "0")
-PROTOCOLS=$(bashio::config 'protocols' 2>/dev/null || echo "169")
-MQTT_BROKER=$(bashio::config 'mqtt_broker' 2>/dev/null || echo "core-mosquitto")
-MQTT_PORT=$(bashio::config 'mqtt_port' 2>/dev/null || echo "1883")
-MQTT_TOPIC=$(bashio::config 'mqtt_topic' 2>/dev/null || echo "rtl_433")
-MQTT_USER=$(bashio::config 'mqtt_user' 2>/dev/null || echo "")
-MQTT_PASSWORD=$(bashio::config 'mqtt_password' 2>/dev/null || echo "")
+FREQUENCY=$(bashio::config 'frequency' 2>/dev/null || true)
+SAMPLE_RATE=$(bashio::config 'sample_rate' 2>/dev/null || true)
+GAIN=$(bashio::config 'gain' 2>/dev/null || true)
+PROTOCOLS=$(bashio::config 'protocols' 2>/dev/null || true)
+MQTT_BROKER=$(bashio::config 'mqtt_broker' 2>/dev/null || true)
+MQTT_PORT=$(bashio::config 'mqtt_port' 2>/dev/null || true)
+MQTT_TOPIC=$(bashio::config 'mqtt_topic' 2>/dev/null || true)
+MQTT_USER=$(bashio::config 'mqtt_user' 2>/dev/null || true)
+MQTT_PASSWORD=$(bashio::config 'mqtt_password' 2>/dev/null || true)
+
+FREQUENCY=${FREQUENCY:-434.0M}
+SAMPLE_RATE=${SAMPLE_RATE:-1024k}
+GAIN=${GAIN:-0}
+PROTOCOLS=${PROTOCOLS:-169}
+MQTT_BROKER=${MQTT_BROKER:-core-mosquitto}
+MQTT_PORT=${MQTT_PORT:-1883}
+MQTT_TOPIC=${MQTT_TOPIC:-rtl_433}
 
 bashio::log.info "Frequency: $FREQUENCY"
 bashio::log.info "Sample rate: $SAMPLE_RATE"
@@ -34,4 +42,4 @@ exec /usr/local/bin/rtl_433 \
     -F "$MQTT_OUTPUT" \
     -M time:iso:usec:tz \
     -M protocol \
-    -v 3
+    -vvv
